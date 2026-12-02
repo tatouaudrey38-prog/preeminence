@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Prééminence 2026–2027</title>
+<title>La Prééminence</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c0a10">
 <link rel="icon" href="icon-192.png">
@@ -20,6 +20,7 @@ p{margin:0 0 10px}.mut{color:var(--mut);font-size:.9rem}
 .hero{text-align:center;padding:26px 16px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,#2a1f55 0%,#17141f 60%)}
 .hero h1{font-size:1.9rem;margin:8px 0 2px;color:var(--gold2)}
 .hero .yr{letter-spacing:.08em;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero .dev{font-style:italic;margin:12px 0 4px}
 .hero .brand{color:var(--gold);font-weight:600}
 .btn{display:block;width:100%;min-height:52px;margin:10px 0 0;padding:12px 16px;border-radius:14px;border:1px solid var(--gold);background:var(--gold);color:#1a1405;font:600 1rem inherit;font-family:inherit;text-align:center;cursor:pointer}
@@ -90,14 +91,14 @@ var ICONS={accueil:"🏠",cours:"📚",quiz:"✏️",calendrier:"📅",plus:"☰
 var LABELS={accueil:"Accueil",cours:"Cours",quiz:"Quiz",calendrier:"Calendrier",plus:"Plus"};
 function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||"null")}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function val(v){return v?v:'<span class="mut">À compléter</span>'}
-var LOGO='<svg viewBox="0 0 120 100" width="96" height="80" role="img" aria-label="Logo La Prééminence"><path d="M30 34l8 22 22-30 22 30 8-22v30H30z" fill="#d4a63a"/><circle cx="30" cy="30" r="4" fill="#f0cd7a"/><circle cx="60" cy="20" r="4" fill="#f0cd7a"/><circle cx="90" cy="30" r="4" fill="#f0cd7a"/><path d="M14 72c16-6 32-4 46 4 14-8 30-10 46-4v16c-16-6-32-4-46 4-14-8-30-10-46-4z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M60 76v16" stroke="#fff" stroke-width="4"/></svg>';
+var LOGO='<img src="logo.webp" alt="Logo La Prééminence" width="240" height="240" style="max-width:75%;height:auto;border-radius:26px">';
 function go(t,sub){S.tab=t;S.sub=sub||null;if(t!=="cours"){S.niv=S.mat=S.chap=null}if(t!=="quiz"){S.quiz=null}location.hash=t;render();window.scrollTo(0,0)}
 function back(btn){return '<button class="back" onclick="'+btn+'">← Retour</button>'}
 
 /* ===== PAGES ===== */
 function pAccueil(){
  var a=ANNONCES.map(function(x){return '<div class="card"><h3>'+x.titre+'</h3><p class="mut">'+x.date+'</p><p>'+x.texte+'</p></div>'}).join("");
- return '<section class="hero">'+LOGO+'<h1>La Prééminence</h1><div class="yr">Centre d’encadrement · 2026–2027</div><p class="dev">« Révélez votre potentiel, construisez votre réussite. »</p><p class="brand">Ensemble, on va briller !</p></section>'+
+ return '<section class="hero">'+LOGO+'<h1 class="sr">La Prééminence</h1><div class="yr">Centre d’encadrement scolaire</div><p class="brand">Ensemble, on va briller !</p></section>'+
  '<button class="btn alt" onclick="go(\'plus\',\'presentation\')">Découvrir le centre</button><button class="btn" onclick="go(\'cours\')">Accéder aux cours</button><button class="btn vio" onclick="go(\'plus\',\'bac\')">Préparer le Bac</button>'+
  '<h2 style="margin-top:24px">Raccourcis</h2><div class="grid"><div class="card" onclick="go(\'cours\')" role="button" tabindex="0">📚<br>Matières</div><div class="card" onclick="go(\'calendrier\')" role="button" tabindex="0">📅<br>Calendrier</div><div class="card" onclick="go(\'plus\',\'chanson\')" role="button" tabindex="0">🎵<br>Notre chanson</div></div>'+
  '<h2 style="margin-top:24px">Dernières annonces</h2>'+a+'<p class="mut" style="text-align:center;margin-top:28px">Application créée par FJ (Fraisnel &amp; Jordrey)</p>'}
@@ -138,11 +139,11 @@ function pCal(){
 function pPlus(){
  var s=S.sub;
  if(s){var body="";
-  if(s==="presentation")body='<h2>Le centre</h2><p>Centre d’encadrement scolaire et externat à Brazzaville (République du Congo), pour les élèves de la 3e à la Terminale, avec une priorité à la préparation du baccalauréat, notamment en Terminale D.</p><div class="card"><h3>Responsable</h3>'+val(CONFIG.responsable)+'</div><div class="card"><h3>Horaires d’accueil</h3>'+val(CONFIG.horaires)+'</div><div class="card"><h3>Inscription</h3>'+val(CONFIG.inscription)+'<br>Tarifs : '+val(CONFIG.tarifs)+'</div><div class="card"><h3>Galerie</h3><div class="empty">Photos à fournir.</div></div>';
+  if(s==="presentation")body='<h2>Le centre</h2><p>Centre d’encadrement scolaire et externat à Pointe-Noire (République du Congo), pour les élèves de la 3e à la Terminale, avec une priorité à la préparation du baccalauréat, notamment en Terminale D.</p><div class="card"><h3>Responsable</h3>'+val(CONFIG.responsable)+'</div><div class="card"><h3>Horaires d’accueil</h3>'+val(CONFIG.horaires)+'</div><div class="card"><h3>Inscription</h3>'+val(CONFIG.inscription)+'<br>Tarifs : '+val(CONFIG.tarifs)+'</div><div class="card"><h3>Galerie</h3><div class="empty">Photos à fournir.</div></div>';
   if(s==="bac")body='<h2>Préparer le Bac</h2><p class="mut">Espace Terminale : le contenu s’enrichira au fil des ajouts du centre.</p><div class="card tap" onclick="S.niv=\'Terminale\';go(\'cours\');S.niv=\'Terminale\';render()" role="button" tabindex="0"><span class="ic">📝</span><div>Fiches et cours Terminale</div></div><div class="card tap" onclick="go(\'quiz\')" role="button" tabindex="0"><span class="ic">✏️</span><div>Quiz de révision</div></div><div class="card"><h3>Formulaires, sujets, programme de révision</h3><div class="empty">Bientôt disponibles.</div></div><div class="card"><h3>Compte à rebours</h3><p class="mut">Affiché dès que la date officielle du Bac sera connue.</p></div>';
   if(s==="chanson")body='<h2>Notre chanson</h2><div class="card" style="text-align:center">'+(CONFIG.pochette?'<img src="'+CONFIG.pochette+'" alt="Pochette" style="max-width:100%;border-radius:12px">':'<div class="empty">Pochette à fournir</div>')+'<h3 style="margin-top:12px">Titre à confirmer</h3>'+(CONFIG.audio?'<audio controls preload="none" src="'+CONFIG.audio+'" style="width:100%"></audio>':'<p class="mut">Le fichier audio officiel sera ajouté ici.</p>')+'</div><div class="card"><h3>Paroles</h3><p class="mut">À fournir.</p></div>';
   if(s==="equipe")body='<h2>Équipe et vie du centre</h2>'+(ENCADREURS.length?"":'<div class="empty">Les encadreurs seront présentés ici après validation et autorisation.</div>')+'<div class="card"><h3>Activités pédagogiques</h3><p class="mut">À compléter.</p></div>';
-  if(s==="apropos")body='<h2>À propos et crédits</h2><div class="card" style="text-align:center">'+LOGO+'<h3>La Prééminence 2026–2027</h3><p>Application officielle du Centre d’encadrement La Prééminence.</p></div><div class="card"><h3>Création</h3><p>Application conçue et créée par <strong>FJ (Fraisnel &amp; Jordrey)</strong>.</p></div><p class="mut">Version 1.0</p>';
+  if(s==="apropos")body='<h2>À propos et crédits</h2><div class="card" style="text-align:center">'+LOGO+'<h3>La Prééminence</h3><p>Application officielle du Centre d’encadrement La Prééminence.</p></div><div class="card"><h3>Création</h3><p>Application conçue et créée par <strong>FJ (Fraisnel &amp; Jordrey)</strong>.</p></div><p class="mut">Version 1.0</p>';
   if(s==="contact"){var w=CONFIG.whatsapp?'<a class="btn" href="https://wa.me/'+CONFIG.whatsapp.replace(/\D/g,"")+'">Écrire sur WhatsApp</a>':'';
    body='<h2>Contact et inscription</h2><div class="card"><p>Téléphone : '+val(CONFIG.tel)+'</p><p>Adresse : '+val(CONFIG.adresse)+'</p><p>Quartier / ville : '+val(CONFIG.quartier)+'</p><p>E-mail : '+val(CONFIG.email)+'</p></div>'+w+'<div class="card"><h3>Demande d’information</h3>'+(CONFIG.email||CONFIG.whatsapp?'<label for="m">Votre message</label><textarea id="m" rows="4"></textarea><button class="btn" onclick="sendMsg()">Préparer l’envoi</button>':'<div class="warn">Aucun système d’envoi n’est encore configuré : le formulaire sera activé dès que le numéro WhatsApp ou l’e-mail officiel sera renseigné.</div>')+'</div>'}
   return back("S.sub=null;render()")+body}
